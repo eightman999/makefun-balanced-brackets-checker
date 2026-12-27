@@ -18,6 +18,12 @@ def line_is_balanced(line):
     return not stack
 
 
+def output_name_for_input(input_name):
+    if input_name.endswith(".in"):
+        return input_name[:-3] + ".out"
+    return input_name + ".out"
+
+
 def main():
     input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
@@ -37,10 +43,7 @@ def main():
 
     results = ["true" if line_is_balanced(line) else "false" for line in lines]
 
-    if input_name.endswith(".in"):
-        output_name = input_name[:-3] + ".out"
-    else:
-        output_name = input_name + ".out"
+    output_name = output_name_for_input(input_name)
 
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, output_name)
