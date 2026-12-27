@@ -1,3 +1,8 @@
+# Split the input text on LF characters only; never use splitlines(), which
+# would also break at vertical tabs and Unicode line separators. Collect each
+# line's bracket characters with a compiled regular expression, then walk them
+# using a list as a stack: push every opener, and on a closer pop and require
+# the matching kind.
 import os
 import re
 import sys
