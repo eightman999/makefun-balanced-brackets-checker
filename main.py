@@ -3,6 +3,7 @@
 # line's bracket characters with a compiled regular expression, then walk them
 # using a list as a stack: push every opener, and on a closer pop and require
 # the matching kind.
+# The empty piece that splitting leaves after the final LF is dropped, because it is not a line, while an empty line inside the file is kept and reported as balanced.
 import os
 import re
 import sys
